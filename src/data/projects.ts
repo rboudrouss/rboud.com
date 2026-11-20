@@ -43,6 +43,17 @@ export const projects: Project[] = [
     tags: ["OCaml", "C", "WebAssembly", "Emscripten", "WASI"],
   },
   {
+    name: "c_of_ocaml",
+    links: [
+      { label: "GitHub", href: "https://github.com/rboudrouss/C_of_ocaml" },
+    ],
+    description: {
+      en: "Compiler from OCaml bytecode to C, forked from js_of_ocaml. Paired with ocaml-emcc, programs run as compiled WebAssembly, about as fast as wasm_of_ocaml, instead of being interpreted by ocamlrun.",
+      fr: "Compilateur du bytecode OCaml vers C, fork de js_of_ocaml. Avec ocaml-emcc, les programmes s'exécutent en WebAssembly compilé, à peu près aussi vite qu'avec wasm_of_ocaml, au lieu d'être interprétés par ocamlrun.",
+    },
+    tags: ["OCaml", "C", "Compilers", "WebAssembly"],
+  },
+  {
     name: "Mopsa WASM",
     links: [
       { label: "GitHub", href: "https://github.com/rboudrouss/mopsa-emcc" },
