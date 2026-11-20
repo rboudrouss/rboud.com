@@ -20,6 +20,18 @@ export const projects: Project[] = [
     tags: ["Rust", "Static Analysis", "Abstract Interpretation", "WebAssembly", "React"],
   },
   {
+    name: "rocq-web",
+    links: [
+      { label: "GitHub", href: "https://github.com/rboudrouss/rocq-web" },
+      { label: "Live", href: "https://rocq.rboud.com/" },
+    ],
+    description: {
+      en: "The Rocq prover and its language server coq-lsp compiled to WebAssembly, running entirely in the browser with no server. A full IDE with goals, step-by-step checking, multi-file projects and 57 libraries loaded on demand (MathComp, Iris, Equations...).",
+      fr: "L'assistant de preuve Rocq et son serveur de langage coq-lsp compilés en WebAssembly, exécutés entièrement dans le navigateur sans serveur. Un IDE complet avec buts, vérification pas à pas, projets multi-fichiers et 57 bibliothèques chargées à la demande (MathComp, Iris, Equations...).",
+    },
+    tags: ["OCaml", "Rocq", "WebAssembly", "TypeScript", "React"],
+  },
+  {
     name: "ocaml-emcc",
     links: [
       { label: "GitHub", href: "https://github.com/rboudrouss/ocaml-emcc" },
