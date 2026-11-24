@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rboud.com/sitemap-index.xml
