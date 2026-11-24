@@ -1,17 +1,15 @@
 ---
+import type { ComponentProps } from "astro/types";
 import MainHead from "../components/MainHead.astro";
 
-interface Props {
-	title?: string;
-	lang?: string;
-}
+type Props = ComponentProps<typeof MainHead>;
 
-const { title, lang = 'en' } = Astro.props;
+const { lang = "en", ...head } = Astro.props;
 ---
 
 <html lang={lang}>
 	<head>
-		<MainHead title={title} />
+		<MainHead lang={lang} {...head} />
 	</head>
 	<body>
 		<slot />

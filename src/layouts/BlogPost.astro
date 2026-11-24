@@ -22,7 +22,16 @@ const {
 } = Astro.props;
 ---
 
-<BaseLayout title={`${title} · Réda Boudrouss`} lang={lang}>
+<BaseLayout
+	title={`${title} · Réda Boudrouss`}
+	ogTitle={title}
+	description={description}
+	lang={lang}
+	type="article"
+	publishedTime={pubDate}
+	modifiedTime={updatedDate}
+	tags={tags}
+>
 	<div class="page">
 		<!-- ── NAV ── -->
 		<nav class="topnav">

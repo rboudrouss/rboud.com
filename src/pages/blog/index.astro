@@ -9,7 +9,11 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 );
 ---
 
-<BaseLayout title="Blog · Réda Boudrouss" lang="en">
+<BaseLayout
+	title="Blog · Réda Boudrouss"
+	description="Notes on static analysis, WebAssembly, and whatever else I'm tinkering with."
+	lang="en"
+>
 	<div class="page">
 		<!-- ── NAV ── -->
 		<nav class="topnav">

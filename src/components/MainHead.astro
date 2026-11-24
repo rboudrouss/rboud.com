@@ -3,18 +3,62 @@ import "../styles/global.css";
 
 interface Props {
 	title?: string | undefined;
+	/** Title for social cards, without the site-name suffix of <title>. */
+	ogTitle?: string | undefined;
+	description?: string | undefined;
+	image?: string | undefined;
+	imageAlt?: string | undefined;
+	type?: "website" | "article";
+	lang?: string;
+	publishedTime?: Date | undefined;
+	modifiedTime?: Date | undefined;
+	tags?: string[];
 }
 
+const SITE_NAME = "Réda Boudrouss";
+const DEFAULT_DESCRIPTION: Record<string, string> = {
+	en: "Réda Boudrouss, M2 student at Sorbonne University working on static analysis and WebAssembly: projects, talks and blog posts.",
+	fr: "Réda Boudrouss, étudiant en M2 à Sorbonne Université, travaille sur l'analyse statique et WebAssembly : projets, présentations et billets de blog.",
+};
+const OG_LOCALE: Record<string, string> = { en: "en_US", fr: "fr_FR" };
+
 const {
-	title = "Réda Boudrouss",
+	title = SITE_NAME,
+	ogTitle = title,
+	lang = "en",
+	description = DEFAULT_DESCRIPTION[lang] ?? DEFAULT_DESCRIPTION.en,
+	image = "/assets/photo.jpeg",
+	imageAlt = "Portrait of Réda Boudrouss",
+	type = "website",
+	publishedTime,
+	modifiedTime,
+	tags = [],
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
 ---
 
 <meta charset="UTF-8" />
-<meta name="description" property="og:description"/>
 <meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={OG_LOCALE[lang] ?? OG_LOCALE.en} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content={imageAlt} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+<meta name="twitter:card" content="summary" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
