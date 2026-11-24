@@ -14,8 +14,8 @@ export const projects: Project[] = [
       { label: "Site", href: "https://reactant.rboud.com/" },
     ],
     description: {
-      en: "Static analyzer for React hook bugs, based on abstract interpretation and whole-program analysis. Catches what linters miss: infinite render loops, stale closures, cross-component cycles. Shipped as a Rust CLI, a WebAssembly npm package and a GitHub Action.",
-      fr: "Analyseur statique de bugs de hooks React, fondé sur l'interprétation abstraite et une analyse globale du programme. Détecte ce que les linters ne voient pas : boucles de rendu infinies, closures obsolètes, cycles entre composants. Distribué comme CLI Rust, paquet npm WebAssembly et action GitHub.",
+      en: "Static analyzer for React hook bugs, based on abstract interpretation and whole-program analysis. It is designed to be sound: it would rather warn too much than miss a bug, and false positives are the accepted price. It is tested against React itself as an oracle for missed bugs. Catches what linters miss: infinite render loops, stale closures, cross-component cycles. Shipped as a Rust CLI, a WebAssembly npm package and a GitHub Action.",
+      fr: "Analyseur statique de bugs de hooks React, fondé sur l'interprétation abstraite et une analyse globale du programme. Il est conçu pour être sound : mieux vaut trop d'alertes qu'un bug raté, et les faux positifs sont le prix assumé. Il est testé en prenant React lui-même comme oracle des bugs ratés. Détecte ce que les linters ne voient pas : boucles de rendu infinies, closures obsolètes, cycles entre composants. Distribué comme CLI Rust, paquet npm WebAssembly et action GitHub.",
     },
     tags: ["Rust", "Static Analysis", "Abstract Interpretation", "WebAssembly", "React"],
   },
@@ -54,14 +54,14 @@ export const projects: Project[] = [
     tags: ["OCaml", "C", "Compilers", "WebAssembly"],
   },
   {
-    name: "Mopsa WASM",
+    name: "mopsa-emcc",
     links: [
       { label: "GitHub", href: "https://github.com/rboudrouss/mopsa-emcc" },
       { label: "Live", href: "https://mopsa.rboud.com/" },
     ],
     description: {
-      en: "Full port of the MOPSA static analyzer (OCaml/C/C++) to WebAssembly with a web frontend. Compiles the entire toolchain (including Clang) to run analysis directly in the browser.",
-      fr: "Portage complet de l'analyseur statique MOPSA (OCaml/C/C++) en WebAssembly avec une interface web. Compile toute la chaîne d'outils (Clang inclue) pour exécuter l'analyse directement dans le navigateur.",
+      en: "An unofficial WebAssembly build of the MOPSA static analyzer for C and Python (OCaml/C/C++), with its Clang frontend, Apron, GMP and MPFR, where the 655 CamlIDL-generated stubs run unmodified. The analysis runs entirely in the browser, and the build is redone weekly from MOPSA's main branch.",
+      fr: "Un build WebAssembly non officiel de l'analyseur statique MOPSA pour C et Python (OCaml/C/C++), avec son frontend Clang, Apron, GMP et MPFR, où les 655 stubs générés par CamlIDL tournent sans modification. L'analyse s'exécute entièrement dans le navigateur, et le build est refait chaque semaine depuis la branche main de MOPSA.",
     },
     tags: ["OCaml", "C/C++", "WebAssembly", "Clang", "Emscripten"],
   },
