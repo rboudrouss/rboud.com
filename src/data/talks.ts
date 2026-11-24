@@ -27,7 +27,7 @@ export const talks: Talk[] = [
     ],
     description: {
       en: "js_of_ocaml and wasm_of_ocaml compile OCaml but leave its C stubs behind. ocaml-emcc compiles an OCaml program together with its C stubs and C libraries into one WebAssembly module, for Node.js, browsers and WASI. The talk follows it problem by problem, from the hand-made MOPSA port to c_of_ocaml, a js_of_ocaml back-end that emits C so that every C stub keeps working, and that is now ocaml-emcc's default mode. With live demos of Rocq and MOPSA in the browser.",
-      fr: "js_of_ocaml et wasm_of_ocaml compilent l'OCaml mais laissent ses stubs C derrière. ocaml-emcc compile un programme OCaml avec ses stubs et ses bibliothèques C en un seul module WebAssembly, pour Node.js, les navigateurs et WASI. Le talk le suit problème par problème, du portage de MOPSA fait à la main jusqu'à c_of_ocaml, un back-end de js_of_ocaml qui produit du C pour que tous les stubs C continuent de marcher, et qui est maintenant le mode par défaut d'ocaml-emcc. Avec des démos de Rocq et de MOPSA dans le navigateur.",
+      fr: "js_of_ocaml et wasm_of_ocaml compilent l'OCaml mais laissent ses stubs C derrière. ocaml-emcc compile un programme OCaml avec ses stubs et ses bibliothèques C en un seul module WebAssembly, pour Node.js, les navigateurs et WASI. L'exposé le suit problème par problème, du portage de MOPSA fait à la main jusqu'à c_of_ocaml, un back-end de js_of_ocaml qui produit du C pour que tous les stubs C continuent de marcher, et qui est maintenant le mode par défaut d'ocaml-emcc. Avec des démos de Rocq et de MOPSA dans le navigateur.",
     },
   },
   {
