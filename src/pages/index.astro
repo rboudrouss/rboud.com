@@ -14,7 +14,7 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 				<ul class="nav-links">
 					<li class="nav-section"><a href="#education">Education</a></li>
 					<li class="nav-section"><a href="#experience">Experience</a></li>
-					<li class="nav-section"><a href="#talks">Talks</a></li>
+					<li class="nav-section"><a href="#talks">Publications</a></li>
 					<li class="nav-section"><a href="#projects">Projects</a></li>
 					<li><a href="/blog/">Blog</a></li>
 					<li><ThemeToggle lang="en" /></li>
@@ -197,14 +197,19 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 
 			<!-- ── TALKS ── -->
 			<section id="talks" class="section">
-				<h2 class="section-title">Talks</h2>
+				<h2 class="section-title">Publications &amp; Talks</h2>
 				<div class="timeline">
 					{talks.map((t) => (
 						<div class="timeline-item">
 							<span class="period">{t.period.en}</span>
 							<div class="timeline-body">
-								<strong class="tl-role">{t.title}</strong>
-								<span class="tl-org">{t.event.en}</span>
+								<strong class="tl-role">
+									{t.title}
+									{t.upcoming && <span class="badge">Upcoming</span>}
+								</strong>
+								<span class="tl-org">
+									{t.kind === "paper" ? "Paper and talk" : "Talk"} · {t.event.en}
+								</span>
 								<p class="talk-desc">{t.description.en}</p>
 								<div class="project-links talk-links">
 									{t.links.map((l) => (
@@ -556,6 +561,18 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 	}
 	.talk-links {
 		margin-top: 0.6rem;
+	}
+	.badge {
+		display: inline-block;
+		margin-left: 0.5rem;
+		padding: 0.05rem 0.45rem;
+		border: 1px solid var(--accent-light);
+		border-radius: 0.25rem;
+		background: var(--accent-subtle);
+		color: var(--accent);
+		font-size: 0.7rem;
+		font-weight: 600;
+		vertical-align: middle;
 	}
 
 	/* Projects */

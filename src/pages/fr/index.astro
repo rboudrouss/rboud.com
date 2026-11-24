@@ -19,7 +19,7 @@ import ThemeToggle from "../../components/ThemeToggle.astro";
 					<li class="nav-section"><a href="#formation">Formation</a></li>
 					<li class="nav-section"><a href="#experiences">Expériences</a></li>
 					<li><a href="/blog/">Blog</a></li>
-					<li class="nav-section"><a href="#presentations">Présentations</a></li>
+					<li class="nav-section"><a href="#presentations">Publications</a></li>
 					<li class="nav-section"><a href="#projets">Projets</a></li>
 					<li><ThemeToggle lang="fr" /></li>
 				</ul>
@@ -209,14 +209,19 @@ import ThemeToggle from "../../components/ThemeToggle.astro";
 
 			<!-- ── PRÉSENTATIONS ── -->
 			<section id="presentations" class="section">
-				<h2 class="section-title">Présentations</h2>
+				<h2 class="section-title">Publications et présentations</h2>
 				<div class="timeline">
 					{talks.map((t) => (
 						<div class="timeline-item">
 							<span class="period">{t.period.fr}</span>
 							<div class="timeline-body">
-								<strong class="tl-role">{t.title}</strong>
-								<span class="tl-org">{t.event.fr}</span>
+								<strong class="tl-role">
+									{t.title}
+									{t.upcoming && <span class="badge">À venir</span>}
+								</strong>
+								<span class="tl-org">
+									{t.kind === "paper" ? "Article et exposé" : "Exposé"} · {t.event.fr}
+								</span>
 								<p class="talk-desc">{t.description.fr}</p>
 								<div class="project-links talk-links">
 									{t.links.map((l) => (
@@ -558,6 +563,18 @@ import ThemeToggle from "../../components/ThemeToggle.astro";
 	}
 	.talk-links {
 		margin-top: 0.6rem;
+	}
+	.badge {
+		display: inline-block;
+		margin-left: 0.5rem;
+		padding: 0.05rem 0.45rem;
+		border: 1px solid var(--accent-light);
+		border-radius: 0.25rem;
+		background: var(--accent-subtle);
+		color: var(--accent);
+		font-size: 0.7rem;
+		font-weight: 600;
+		vertical-align: middle;
 	}
 
 	/* Projects */
