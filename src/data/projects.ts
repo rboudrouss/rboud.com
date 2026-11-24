@@ -57,7 +57,7 @@ export const projects: Project[] = [
     name: "Mopsa WASM",
     links: [
       { label: "GitHub", href: "https://github.com/rboudrouss/mopsa-emcc" },
-      { label: "Live", href: "https://mopsawasm.rboud.com/" },
+      { label: "Live", href: "https://mopsa.rboud.com/" },
     ],
     description: {
       en: "Full port of the MOPSA static analyzer (OCaml/C/C++) to WebAssembly with a web frontend. Compiles the entire toolchain (including Clang) to run analysis directly in the browser.",
