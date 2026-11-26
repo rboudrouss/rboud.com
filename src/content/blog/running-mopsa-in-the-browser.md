@@ -166,7 +166,7 @@ Two details worth noting :
 - For GMP, `--disable-assembly` is mandatory: GMP normally uses architecture-specific assembly routines (x86, ARM...) for performance, and Emscripten cannot compile them. `--host=none` prevents `configure` from detecting and using host-specific optimizations.  
 - For MPFR, the `touch` on `aclocal.m4` and `configure` prevents `make` from trying to re-run autoconf to regenerate the `Makefile.in` files, which would fail inside the Emscripten environment.
 
-The GMP version is not arbitrary: 6.1.2 is the one [a Stack Overflow answer](https://stackoverflow.com/a/43583154) builds with Emscripten. That answer used MPFR 4.0.2, and the more recent MPFR 4.2.2 built cleanly too.
+GMP 6.1.2 comes from [a Stack Overflow answer](https://stackoverflow.com/a/43583154) that builds it with Emscripten. The answer uses MPFR 4.0.2, but the more recent MPFR 4.2.2 also builds cleanly.
 
 
 ## Compiling CamlIDL based stubs
