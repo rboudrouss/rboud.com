@@ -17,7 +17,7 @@ export const talks: Talk[] = [
       en: "OUPS (OCaml Users in PariS) · Paris",
       fr: "OUPS (OCaml Users in PariS) · Paris",
     },
-    period: { en: "2 Dec. 2026", fr: "2 déc. 2026" },
+    period: { en: "Postponed, date TBA", fr: "Reporté, date à venir" },
     links: [
       { label: "ocaml-emcc", href: "https://github.com/rboudrouss/ocaml-emcc" },
       { label: "c_of_ocaml", href: "https://github.com/rboudrouss/C_of_ocaml" },
