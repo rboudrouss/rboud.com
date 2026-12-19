@@ -1,7 +1,6 @@
 export interface Talk {
   title: string;
-  /** Not given yet: shown with an "upcoming" badge. */
-  upcoming?: boolean;
+  status?: "upcoming" | "postponed";
   event: { en: string; fr: string };
   period: { en: string; fr: string };
   links: { label: string; href: string }[];
@@ -12,7 +11,7 @@ export interface Talk {
 export const talks: Talk[] = [
   {
     title: "What heavy wasm apps need from browsers",
-    upcoming: true,
+    status: "upcoming",
     event: {
       en: "FOSDEM 2027 · Browser and web platform devroom · Brussels",
       fr: "FOSDEM 2027 · Devroom Browser and web platform · Bruxelles",
@@ -33,12 +32,12 @@ export const talks: Talk[] = [
   },
   {
     title: "ocaml-emcc: your OCaml and its C, in WebAssembly",
-    upcoming: true,
+    status: "postponed",
     event: {
       en: "OUPS (OCaml Users in PariS) · Paris",
       fr: "OUPS (OCaml Users in PariS) · Paris",
     },
-    period: { en: "Postponed, date TBA", fr: "Reporté, date à venir" },
+    period: { en: "TBA", fr: "À préciser" },
     links: [
       { label: "ocaml-emcc", href: "https://github.com/rboudrouss/ocaml-emcc" },
       { label: "c_of_ocaml", href: "https://github.com/rboudrouss/C_of_ocaml" },

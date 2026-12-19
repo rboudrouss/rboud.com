@@ -217,7 +217,7 @@ import ThemeToggle from "../../components/ThemeToggle.astro";
 							<div class="timeline-body">
 								<strong class="tl-role">
 									{t.title}
-									{t.upcoming && <span class="badge">À venir</span>}
+									{t.status && <span class="badge">{t.status === "upcoming" ? "À venir" : "Reporté"}</span>}
 								</strong>
 								<span class="tl-org">{t.event.fr}</span>
 								<p class="talk-desc">{t.description.fr}</p>
@@ -513,7 +513,7 @@ import ThemeToggle from "../../components/ThemeToggle.astro";
 		color: var(--text-muted);
 		font-size: 0.8rem;
 		font-weight: 600;
-		min-width: 6rem;
+		width: 6rem;
 		padding-top: 0.2rem;
 		flex-shrink: 0;
 	}
