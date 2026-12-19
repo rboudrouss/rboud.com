@@ -11,6 +11,27 @@ export interface Talk {
 // Newest first. Only list a talk once it is confirmed (no pending CfP).
 export const talks: Talk[] = [
   {
+    title: "What heavy wasm apps need from browsers",
+    upcoming: true,
+    event: {
+      en: "FOSDEM 2027 · Browser and web platform devroom · Brussels",
+      fr: "FOSDEM 2027 · Devroom Browser and web platform · Bruxelles",
+    },
+    period: { en: "30 Jan. 2027", fr: "30 janv. 2027" },
+    links: [
+      {
+        label: "Talk",
+        href: "https://fosdem.org/2027/schedule/event/fosdem-2027-12746-what-heavy-wasm-apps-need-from-browsers/",
+      },
+      { label: "rocq-web", href: "https://rocq.rboud.com" },
+      { label: "mopsa-emcc", href: "https://mopsa.rboud.com" },
+    ],
+    description: {
+      en: "Running the Rocq proof assistant and the MOPSA analyzer entirely in the browser, as static sites, with ocaml-emcc. What got in the way: OCaml's deep recursion against V8's small default stack, gigabytes of memory without Memory64 or JSPI everywhere, SharedArrayBuffer and cross-origin isolation on a static host to interrupt a computation, an interpreter stuck in V8's baseline tier, and shipping 36 MB of wasm plus hundreds of MB of libraries. The workarounds and what each costs.",
+      fr: "Faire tourner l'assistant de preuve Rocq et l'analyseur MOPSA entièrement dans le navigateur, en sites statiques, avec ocaml-emcc. Ce qui a coincé : la récursion profonde d'OCaml face à la petite pile par défaut de V8, des gigaoctets de mémoire sans Memory64 ni JSPI partout, SharedArrayBuffer et l'isolation cross-origin sur un hébergement statique pour interrompre un calcul, un interpréteur bloqué dans le tier baseline de V8, et livrer 36 Mo de wasm plus des centaines de Mo de bibliothèques. Les contournements, et ce que chacun coûte.",
+    },
+  },
+  {
     title: "ocaml-emcc: your OCaml and its C, in WebAssembly",
     upcoming: true,
     event: {
